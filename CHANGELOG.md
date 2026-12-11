@@ -3,6 +3,23 @@
 Each release has a section `## [x.y.z]`; the release workflow publishes that section as the
 release notes and refuses a tag without one.
 
+## [0.2.0] - 2026-12-11
+
+More checks, more automatic fixes, and a panel that is easier to read.
+
+- Findings are grouped: one row per rule with the points it takes off, then like places together. A click on a place selects its faces and frames them.
+- New fixes for holes and small radii: make a hole a through hole, shorten a deep hole, change a hole to the next smaller or larger common drill size, or grow a small filleted radius to your tool. Each is one undoable edit.
+- New checks: outside edge rounds and chamfers, too little coolant for the material, and a part that comes close to the machine's travel.
+- New settings: coolant, and a machine to pick from a list in place of typing its travel.
+- The settings now start at top only (+Z) and a 3 mm smallest tool radius, as the web page does; 0.1.0 started at six sides and 1 mm. The same part may get a different score.
+- The panel's status line says what each action did or why it did nothing, and a new Log tab lists the last runs, which you can save to a file for a bug report.
+- Fixed: fixing all corners like one was refused with "the design has changed since it was rated" when the shape had not changed. A fix of several corners now rounds all or none, and names the corner that stopped it.
+- Parts with many faces rate faster and no longer run out of memory or fuel as easily.
+- More freeform (B-spline) faces can be read, and their areas are more accurate.
+- The ribbon buttons are now "Rate" and "Fix corners".
+- The update asks for your approval again: 512 MiB of memory (was 128 MiB), the clock (for the log), more SolidCraft commands (for the new fixes), and the work folder, which is now named `work-folder-for-step-export`.
+```
+
 ## [Unreleased]
 
 ## [0.1.0] - 2026-12-10
