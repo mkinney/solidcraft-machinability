@@ -3,6 +3,10 @@
 Each release has a section `## [x.y.z]`; the release workflow publishes that section as the
 release notes and refuses a tag without one.
 
+## [0.2.0] - 2026-12-11`. In the live file, `## [Unreleased]` sits between 0.2.0 and 0.1.0, and `repo_files.py` expects that heading. If you use `publish.py --notes`, it adds this section itself.
+
+```
+
 ## [0.2.0] - 2026-12-11
 
 More checks, more automatic fixes, and a panel that is easier to read.
