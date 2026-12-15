@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "machinability",
+  "name": "Machinability",
+  "kind": "plugin",
+  "version": "0.2.2",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.60.2",
+  "summary": "Rates how easy a part is to mill on a 3-axis mill, with setups, findings on the faces and one-click fixes.",
+  "description": "README.md",
+  "category": "productivity",
+  "tags": ["machining", "cnc", "milling", "dfm", "manufacturability"],
+  "permissions": ["commands:file", "files:read", "files:write", "clock"],
+  "files": [
+    { "asset": "machinability-0.2.2.zip", "role": "package" }
+  ]
+}
