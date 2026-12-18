@@ -45,6 +45,19 @@ More checks, more automatic fixes, and a panel that is easier to read.
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-17
+
+Checks updated, a shop report, and tested with SolidCraft 0.67.0.
+
+- New: **Export report** writes the findings as a short Markdown report for a shop (CamCraftLabs#597).
+- New check: outside chamfers (MACH-EDGE-CHAMFER, CamCraftLabs#444).
+- Changed: a drafted wall is one finding, and MACH-DRAFT is given at a stock taper angle (CamCraftLabs#456); the thin-wall check measures a drafted wall along its height (CamCraftLabs#418).
+- Changed: the setup plan names the faces and the hold of each setup, with no edge-on reach, and a new MACH-HOLD finding (CamCraftLabs#381).
+- Changed: **Fix chosen** rounds the corners that fit and names the rest (CamCraftLabs#464).
+- The update message says to restart SolidCraft after an update (CamCraftLabs#468).
+- The panel rows are laid out by the same code as the Moldability plugin (CamCraftLabs#598).
+- Workshop listing: a cover and gallery pictures (CamCraftLabs#559, CamCraftLabs#562).
+
 ## [0.1.0] - 2026-12-10
 
 First release of the machinability plugin.
