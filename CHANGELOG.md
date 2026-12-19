@@ -45,6 +45,19 @@ More checks, more automatic fixes, and a panel that is easier to read.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+New checks for holes, slots and sheet parts, tapped holes found from the shape, and machine limits from the operator manual.
+
+- New: **tapped holes are found from the shape**. The rating proposes a thread for each tap drill hole, for example "looks like a tap drill for M5 x 0.8 (3 holes)". **Confirm threads** keeps the proposals in the design and checks each hole for thread depth and for room below the thread for the tap (CamCraftLabs#651).
+- New check: a hole too near a side face or another hole (MACH-HOLE-EDGE). A web thinner than the smallest wall is costly. A hole centre closer than 1.5 x its diameter to a side face is a note. The book pages behind this rule are not checked yet, and the finding says so (CamCraftLabs#612).
+- New check: a full-width slot that is too deep for the material (MACH-SLOT-DEPTH). It marks the floor and both walls (CamCraftLabs#639).
+- New check: holes, tabs and corners of a bent sheet-metal part that punch or bend badly: holes smaller than the sheet is thick, or too close to each other, to an edge or to a bend, and narrow tabs (CamCraftLabs#641).
+- New: machine limits from the operator manual. Pick a machine (today the Tormach 770MX) and its travel is checked with the manual page named. A note says when the smallest tool needs more rpm than the spindle has (MACH-SPINDLE-SPEED, CamCraftLabs#594).
+- Fixed: a tap drill hole was called "not a common drill size". Metric tap drills, number drills and letter drills now count as common sizes (CamCraftLabs#622).
+- The panel's title is "Rating results", so the plugin's name is not repeated (CamCraftLabs#606).
+- The update needs no new SolidCraft permission.
+
 ## [0.2.3] - 2026-12-17
 
 Checks updated, a shop report, and tested with SolidCraft 0.67.0.
