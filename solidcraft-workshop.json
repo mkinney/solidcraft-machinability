@@ -3,19 +3,19 @@
   "id": "machinability",
   "name": "Machinability",
   "kind": "plugin",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.60.2",
   "summary": "Rates how easy a part is to mill on a 3-axis mill: setups, walls, corners, holes, threads and bent sheet, with findings on the faces and one-click fixes.",
-  "description": "README.md",
+  "description": "docs/workshop.md",
   "category": "productivity",
-  "tags": ["machining", "cnc", "milling", "dfm", "manufacturability"],
+  "tags": ["machining", "cnc", "milling", "dfm", "manufacturability", "3-axis", "cam", "design-check", "aluminum", "fillet"],
   "permissions": ["commands:file", "files:read", "files:write", "clock"],
   "files": [
-    { "asset": "machinability-0.4.0.zip", "role": "package" },
+    { "asset": "machinability-0.4.1.zip", "role": "package" },
     { "path": "docs/cover.png", "role": "image" },
-    { "path": "docs/images/workshop-05-rated-score-and-findings.png", "role": "image" },
-    { "path": "docs/images/workshop-07-apply-fix-result.png", "role": "image" },
-    { "path": "docs/images/workshop-08-clean-part-no-problems.png", "role": "image" }
+    { "path": "docs/images/05-rated-score-and-findings.png", "role": "image" },
+    { "path": "docs/images/07-apply-fix-result.png", "role": "image" },
+    { "path": "docs/images/08-clean-part-no-problems.png", "role": "image" }
   ]
 }
