@@ -18,21 +18,35 @@ plugin's source code and its full guide are in CamCraftLabs.
 [mkinney/solidcraft-machinability](https://github.com/mkinney/solidcraft-machinability/issues/new/choose).
 Include the plugin version (Preferences > Plugins) and, if you can, the part (a `.step` file is enough).
 
-![A part rated in SolidCraft: score, setups and findings](docs/images/05-rated-score-and-findings.png)
+## Examples
 
-| | |
-|---|---|
-| ![Findings marked on the model](docs/cover.png) | ![Fix chosen: 8 of the 11 sharp corners rounded](docs/images/07-apply-fix-result.png) |
-| Click a finding: its faces are marked on the model. | **Fix chosen** rounds the finding's corners as a normal undoable step: 8 of 11 here, and it says why 3 stay. The score stays 0: the part's other findings remain. |
-| ![A clean part: no problems found](docs/images/08-clean-part-no-problems.png) | ![Install from URL](docs/images/02-install-from-github.png) |
-| A part with nothing to fix. | Install from URL with `mkinney/solidcraft-machinability`. |
+The folder [examples](examples/README.md) has small made-up parts to try the plugin with, each as a
+SolidCraft design and a STEP file. Here are three of them.
 
-The pictures in this README are from SolidCraft 0.68.0 (macOS) with the plugin at v0.4.0, except
-**Install from URL**, which is from an earlier version.
+### A pocket with sharp inside corners
+
+![A tray with a square pocket. The walls of the pocket are blue. The panel says: can't be made yet, sharp inside corner, 4 places.](examples/2-sharp-pocket.png)
+
+A round end mill cannot cut the four sharp corners, and **Fix this** in the panel's tab **Fix** rounds
+them all in one step.
+
+### A deep, narrow slot
+
+![A block with a narrow slot in the top. The walls of the slot are blue. The panel says: deep and narrow pocket or slot.](examples/3-deep-slot.png)
+
+The slot is 5 times as deep as it is wide, and **Fix this** widens it for a stiffer, common end mill.
+
+### Four holes
+
+![A block with four holes in a row. The small one is blue. The panel lists a deep hole, and a hole whose diameter is not a common drill size.](examples/5-holes.png)
+
+One hole is too deep for its size, and one is not the size of a common drill.
+
+**[All examples, with their files, the scores and the parts after the change](examples/README.md)**
 
 ## Install in SolidCraft
 
-You need SolidCraft 0.60.2 or later on the desktop (macOS, Windows or Linux). The steps below
+You need SolidCraft 0.78.0 or later on the desktop (macOS, Windows or Linux). The steps below
 were walked through on SolidCraft 0.60.2 on macOS.
 
 1. Download `machinability-<version>.zip` from the
@@ -40,7 +54,8 @@ were walked through on SolidCraft 0.60.2 on macOS.
    unzip it: SolidCraft installs the zip itself.
 2. Make an empty folder for the plugin's work files, for example
    `Documents/SolidCraft/machinability-work` in your home folder. All the files that the plugin
-   writes go there: the STEP file it rates, its saved panels and, when you save it, its log.
+   writes go there: the STEP file it rates, its saved panels, the page that **Make it** saves, the
+   report that **Export report** writes and, when you save it, its log.
 3. In SolidCraft, click **Home**: the house icon at the top left, next to the SolidCraft name.
 4. On the Start page, click **Preferences** in the left column. The shortcut is Cmd+, (comma) on
    macOS and Ctrl+, on Windows and Linux.
@@ -50,8 +65,8 @@ were walked through on SolidCraft 0.60.2 on macOS.
    - the `file` command group, to export the open design to STEP;
    - a folder, `work-folder-for-step-export`, to read and write: click **Browse…** and pick the
      empty folder of step 2 (**Install** stays off until a folder is chosen);
-   - data in the design: one small document of its own, the pass/fail requirement and the
-     machining intent, saved in the `.sc` file;
+   - data in the design: one small document of its own with the pass/fail requirement, the
+     machining intent and the threads that you confirm, saved in the `.sc` file;
    - twenty-two SolidCraft commands, the clock (for its run log) and 512 MiB of memory. That is more
      than SolidCraft's default ceiling, so the screen names both numbers; **Install** allows it for
      this package only.
@@ -73,36 +88,58 @@ GitHub lists for it. To pin a version, add it to the name:
 the URL is not checked against it, so the screen says "Not in the Workshop, not reviewed". (The Mac
 App Store build of SolidCraft installs plugins from a file only.)
 
+![Install from URL with mkinney/solidcraft-machinability typed in](docs/images/02-install-from-github.png)
+
+The two pictures of the install are older than the plugin: the install screen is from SolidCraft 0.68.0
+(macOS) with the plugin at v0.4.0, and **Install from URL** is from an earlier version.
+
 ## Use it
 
 1. Open a design.
-2. On the ribbon's **Inspect** tab, the **Machinability** group has **Rate**, **Fix corners**,
-   **Fix finding** and **Intent**. The Plugins menu has the same as **Rate this design**, **Fix
-   sharp corners**, **Fix a hole or a small radius** and **Edit the machining intent**, and also
-   **Set the machining intent** and **Show the machining intent** (see **Agents** below).
-3. Click **Rate**. A settings dialog opens (material, coolant, tool directions, smallest tool
-   radius, stock, machine, and whether a steel part is hardened after machining); the defaults
-   are fine for a first try. Then the **Machinability** panel opens on the right with the score, the
-   verdict, the setups and the findings. If the list is cut off, make the panel taller.
-4. Click a finding to select its faces in the model. For a sharp inside corner, **Fix chosen**
-   rounds it with SolidCraft's own fillet, as one step that **Undo** takes back. When a square part
-   has to fit in the pocket, **Relieve the corners** or **Relieve to one side** cuts a small round
-   past the corner instead. For a hole or a
-   small inside radius, the panel's buttons **Make it a through hole**, **Shorten the hole**,
-   **Smaller common drill**, **Larger common drill** and **Grow the radius to the tool** fix the
-   chosen row, each also as one step that **Undo** takes back. For a round on an outside edge,
+2. On the ribbon's **Inspect** tab, the **Machinability** group has **Check part**, **Fix corners**
+   and **Intent**. The Plugins menu has the same as **Settings**, **Fix sharp corners** and
+   **Edit intent**, and also **Set the machining intent** and **Show the machining intent**. **Fix a
+   hole or a small radius** is a call for agents and scripts only (see **Agents** below).
+3. Click **Check part**. The dialog **Settings** opens (material, coolant, tool directions, smallest
+   tool radius, stock, machine, and whether a steel part is hardened after machining); the defaults
+   are fine for a first try, and the next time it shows what you chose. Click **Apply**. Then the
+   **Machinability** panel opens on the right with one answer on top, for example "Can't be made yet".
+   The tab **Fix** goes through the problems one step at a time: **Fix this** does the step, and
+   **Why?** gives the reason. The tab **All** has every finding, the score and the setups; for a part
+   that cannot be made from the top, **Try the other sides** there says how to rotate it. If the list
+   is cut off, make the panel taller, or close or fold a panel that stands beside it in the
+   same column.
+4. In the tab **All**, click a finding to select its faces in the model. For a sharp inside corner,
+   **Fix chosen** rounds it with SolidCraft's own fillet, as one step that **Undo** takes back. When a
+   square part has to fit in the pocket, **Relieve the corners** or **Relieve to one side** cuts a
+   small round past the corner instead: click that line under the finding, then **Fix chosen**. For a
+   hole or a small inside radius, **Fix chosen** can do **Make it a through hole**, **Shorten the
+   hole**, **Smaller common drill**, **Larger common drill** or **Grow the radius to the tool**, each
+   also as one step that **Undo** takes back. For a round on an outside edge,
    **Chamfer instead of the round** makes it a 45° chamfer of the same width; for a deep narrow
-   slot, **Widen to a common cutter** moves its walls back to the next common end mill size. Each
-   refuses with the reason when it cannot be done, and **Undo** takes either one back.
+   slot, **Widen to a common cutter** moves its walls back to the next common end mill size. A
+   button that cannot work on the chosen row is grey, and the text above the list says why.
 5. When the rating proposes threads for tap drill holes ("looks like a tap drill for M5 x 0.8"),
-   **Confirm threads** keeps them in the design and rates again, with those holes checked as threads.
+   **Confirm threads** in the ribbon of the workspace **Machinability** keeps them in the design and
+   rates again, with those holes checked as threads. That ribbon also has **Settings**, **Edit
+   intent**, **Show jaws**, **Export report** and **Save the log to a file**.
 6. New to machining? **Make it** (in the panel and in the Plugins menu) asks up to three questions
    about the use of the part and gives one way to make it: material, holding, steps, tools, a careful
    first speed and feed, and what to measure. It also saves a page to print,
    `machinability-make-it.html`. It is advice: run the program in the air first.
 
-After you change the design, the panel says the rating is out of date: click **Rate again**. The
-full guide, with every button and setting, is
+The plugin's texts in every language but English (**Settings** > **Language**) are machine translations
+that no native speaker has reviewed, the safety lines included; the English text counts.
+
+**Click Check part yourself after each change of the design.** When you move a hole, a slot or a pocket
+inside the part, the panel does not see it: the old answer stays, "Ready to make" too, although the part
+can now have a problem. After a change of a body's volume, area or outside size the panel says "Not
+checked yet".
+
+The plugin can miss a problem. The most important places that we know of stand first in the notes of
+version 0.8.0, in the [changelog](CHANGELOG.md).
+
+The full guide, with every button and setting, is
 [docs/machinability-plugin.md](https://github.com/mkinney/CamCraftLabs/blob/main/docs/machinability-plugin.md)
 in CamCraftLabs.
 
@@ -172,6 +209,9 @@ machinability.fix {"finding": 3}
   ... model the next stage ...
 machinability.rate {}
 ```
+
+A call keeps nothing of its own: your saved settings and the panel stay as they are, and many calls can
+run at the same time. It uses the settings that it is given and the defaults, not the ones you saved.
 
 The guide's "Agents and scripts" section in CamCraftLabs has every field.
 

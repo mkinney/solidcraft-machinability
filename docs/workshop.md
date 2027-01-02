@@ -3,23 +3,27 @@
 Machinability rates how easy the open design is to mill on a 3-axis machine. It gives a score out
 of 100, a verdict, the setups the part needs and a list of findings, each marked on the part's own
 faces, and it fixes the common ones in one click. Once installed, it is the **Machinability** group
-on the ribbon's **Inspect** tab: click **Rate**.
+on the ribbon's **Inspect** tab: click **Check part**.
 
 ![The Machinability panel beside a block part, the faces of its sharp inside corners marked in blue](docs/cover.png)
 
 ## Score, verdict and setups
 
-**Rate** asks for the material, the tool directions, the smallest tool and the stock (the defaults
-are fine for a first try), then opens the panel. Its top gives the score, the verdict and each setup
-with how it holds the part; the findings follow, the ones that cost the most points first.
+**Check part** asks for the material, the tool directions, the smallest tool and the stock (the
+defaults are fine for a first try), then opens the panel with one answer on top, for example "Can't be
+made yet". The tab **Fix** goes through the problems one step at a time. The tab **All** has every finding,
+then the score and each setup with how it holds the part.
 **Edit intent** keeps the material, machine and stock in the design, so every later rating uses them.
+
+**Click Check part again after each change of the design.** The panel does not see a hole, a slot or a
+pocket that you move inside the part: the old answer stays, "Ready to make" too.
 
 ![A block part rated 0 of 100, impossible on 3-axis as designed, with its one setup and the findings that cost the most points first](docs/images/05-rated-score-and-findings.png)
 
 ## One-click fixes
 
 Click a finding to select its faces. **Fix chosen** rounds sharp inside corners with SolidCraft's
-own fillet; other buttons make a hole a through hole, shorten it, move it to a common drill size,
+own fillet. It can also make a hole a through hole, shorten it, move it to a common drill size,
 grow a small radius to the tool, swap an outside round for a chamfer or widen a slot to a common
 cutter. Each fix is one step that **Undo** takes back, and a fix that cannot be done says why.
 
@@ -36,7 +40,7 @@ machine. Each finding says how serious it is and what to change. A part with not
 
 ## Install
 
-You need SolidCraft 0.60.2 or later on the desktop. Use **Open in SolidCraft** on this page, or in
+You need SolidCraft 0.78.0 or later on the desktop. Use **Open in SolidCraft** on this page, or in
 SolidCraft open **Preferences > Plugins > Install from URL…** and paste
 `mkinney/solidcraft-machinability`. The install screen asks for one folder that you choose, where
 the plugin writes the STEP file it rates. It needs no account and sends nothing over the network.
